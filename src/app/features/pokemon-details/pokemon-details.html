@@ -1,0 +1,39 @@
+<div class="container mx-auto p-4">
+  @if (detailResource.isLoading()) {
+
+  <div class="text-center my-8">
+    <span class="loading loading-spinner loading-xl"></span>
+  </div>
+  } @let p = detail(); @if (p) {
+  <div class="card max-w-md mx-auto bg-base-100 shadow-xl">
+    <figure class="px-10 pt-10">
+      <img [src]="p.sprites.front_default" alt="{{ p.name }}" class="rounded-full shadow-lg" />
+    </figure>
+    <div class="card-body items-center text-center">
+      <h2 class="card-title capitalize">{{ p.name }}</h2>
+
+      <!-- Tipos -->
+      <div class="flex gap-2 my-2">
+        @for (t of p.types; track $index) {
+        <span class="badge badge-primary capitalize">{{ t.type.name }}</span>
+        }
+      </div>
+
+      <!-- Stats -->
+      <div class="w-full mt-4">
+        <h3 class="font-semibold mb-2">Stats</h3>
+        @for (s of p.stats; track $index) {
+        <div class="flex justify-between mb-1">
+          <span class="capitalize">{{ s.stat.name }}</span>
+          <span>{{ s.base_stat }}</span>
+        </div>
+        }
+      </div>
+
+      <div class="card-actions mt-4">
+        <button class="btn btn-outline" (click)="goBack()">Voltar</button>
+      </div>
+    </div>
+  </div>
+  }
+</div>
